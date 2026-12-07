@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#E9E8E3">
+  <title>Guilherme Alves: idealizo produtos e construo tudo, do front ao back</title>
+  <meta name="description" content="Guilherme Alves idealiza produtos e constrói tudo, do front-end ao back-end. Fundador da Duno e da Hosply, criador do Dedo de Peixe. Disponível para projetos freelance, consultoria e parcerias.">
+  <meta property="og:title" content="Guilherme Alves">
+  <meta property="og:description" content="Idealizo produtos e construo tudo, do front ao back. Duno, Hosply e Dedo de Peixe.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://guilhermealvesdev.com.br/">
+  <meta property="og:image" content="https://guilhermealvesdev.com.br/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://guilhermealvesdev.com.br/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23E9E8E3'/><path d='M20 0h12v32H14z' fill='%2310332A'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&family=DM+Mono&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio" translate="no">Guilherme Alves</a>
+  <nav>
+    <a class="magnetico" href="#projetos">Projetos</a>
+    <a class="magnetico" href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <div class="camada front">
+      <div>
+        <h1 class="titulo">Idealizo produtos e construo tudo, do front ao back.</h1>
+        <p class="chamada">Disponível para projetos freelance, consultoria e parcerias.</p>
+        <p class="acoes">
+          <a class="botao" href="#contato">Fale comigo</a>
+          <a href="#projetos">Ver os projetos</a>
+        </p>
+      </div>
+      <dl class="fatos">
+        <dt>Nome</dt><dd>Guilherme Alves</dd>
+        <dt>Cidade</dt><dd>Rio de Janeiro</dd>
+        <dt>Fundador de</dt><dd>Duno e Hosply</dd>
+        <dt>Projeto solo</dt><dd>Dedo de Peixe</dd>
+        <dt>Stack</dt><dd>HTML, CSS, JavaScript, TypeScript e Node.js</dd>
+      </dl>
+    </div>
+
+    <!-- O "back" é a mesma tela vista por dentro: mesma estrutura do front, para o corte alinhar. -->
+    <div class="camada back" aria-hidden="true" inert>
+      <div>
+        <p class="titulo" data-tag="h1">Idealizo produtos e construo tudo, do front ao back.</p>
+        <p class="chamada" data-tag="p">Disponível para projetos freelance, consultoria e parcerias.</p>
+        <p class="acoes">
+          <span class="botao" data-tag='a href="#contato"'>Fale comigo</span>
+          <span>Ver os projetos</span>
+        </p>
+      </div>
+      <pre class="fatos" translate="no"><span class="rota">GET /guilherme-alves</span>
+{
+  "nome": <b>"Guilherme Alves"</b>,
+  "cidade": <b>"Rio de Janeiro"</b>,
+  "fundador": [<b>"Duno"</b>, <b>"Hosply"</b>],
+  "solo": [<b>"Dedo de Peixe"</b>],
+  "stack": [<b>"HTML"</b>, <b>"CSS"</b>,
+    <b>"JavaScript"</b>, <b>"TypeScript"</b>,
+    <b>"Node.js"</b>]
+}</pre>
+    </div>
+
+    <label class="costura">
+      front
+      <input type="range" min="-2" max="102" value="58" aria-label="Posição do corte entre a visão de front-end e a de back-end">
+      back
+    </label>
+  </section>
+
+  <section class="projetos" id="projetos">
+    <h2>Projetos</h2>
+
+    <article class="projeto" style="--cor: #A9BFCB">
+      <div>
+        <h3 translate="no">Duno</h3>
+        <a class="tela" href="https://duno.app.br/" target="_blank" rel="noopener">
+          <img src="img/duno.png" alt="Tela inicial do site da Duno" width="1440" height="900" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <div>
+        <p class="oque">Plataforma de gestão condominial.</p>
+        <dl>
+          <dt>O problema</dt>
+          <dd>Dar a síndicos profissionais, condomínios em autogestão e administradoras uma plataforma para a gestão do condomínio.</dd>
+          <dt>Meu papel</dt>
+          <dd>Fundador e idealizador, no Rio de Janeiro. Desenvolvi o front-end e o back-end junto com o time.</dd>
+        </dl>
+        <a class="botao" href="https://duno.app.br/" target="_blank" rel="noopener">Visitar duno.app.br</a>
+      </div>
+      <button class="brinquedo magnetico" type="button" id="duno">
+        <span class="predio"></span>
+        <span>Clique para acender as janelas.</span>
+      </button>
+    </article>
+
+    <article class="projeto" style="--cor: #AFC8B6">
+      <div>
+        <h3 translate="no">Hosply</h3>
+        <a class="tela" href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2026-2-e1-proj-web-t2-Hosply/codigo-fonte/index.html" target="_blank" rel="noopener">
+          <img src="img/hosply-dashboard.png" alt="Painel do gestor na Hosply, com estoque, solicitações e pedidos" width="1920" height="955" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <div>
+        <p class="oque">Controle de estoque com marketplace de enxoval para estabelecimentos de saúde.</p>
+        <dl>
+          <dt>O problema</dt>
+          <dd>Estabelecimentos de saúde precisam controlar o estoque de enxoval e encontrar quem forneça. A Hosply conecta gestores de estoque a fornecedores na mesma plataforma.</dd>
+          <dt>Meu papel</dt>
+          <dd>Fundador e idealizador, no Rio de Janeiro. Desenvolvi o front-end e o back-end junto com o time.</dd>
+        </dl>
+        <a class="botao" href="https://icei-puc-minas-pmv-ads.github.io/pmv-ads-2026-2-e1-proj-web-t2-Hosply/codigo-fonte/index.html" target="_blank" rel="noopener">Visitar o site da Hosply</a>
+      </div>
+      <button class="brinquedo magnetico" type="button" id="hosply">
+        <span class="pilha"><i></i><i></i><i></i></span>
+        <span>Em estoque: <span class="conta">3</span>. Clique para repor.</span>
+      </button>
+    </article>
+
+    <article class="projeto" style="--cor: #E0B79A">
+      <div>
+        <h3 translate="no">Dedo de Peixe</h3>
+        <a class="tela" href="https://dedodepeixe.com.br" target="_blank" rel="noopener">
+          <img src="img/dedo-de-peixe.png" alt="Tela inicial do site Dedo de Peixe" width="1440" height="900" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <div>
+        <p class="oque">E-commerce de coleções autorais com plataforma de cursos.</p>
+        <dl>
+          <dt>O problema</dt>
+          <dd>Vender potes, canecas e vestuário autorais e, no mesmo site, cursos presenciais e online, com carrinho e atendimento integrados.</dd>
+          <dt>Meu papel</dt>
+          <dd>Projeto solo. Fiz o front-end e o back-end sozinho.</dd>
+        </dl>
+        <a class="botao" href="https://dedodepeixe.com.br" target="_blank" rel="noopener">Visitar dedodepeixe.com.br</a>
+      </div>
+      <button class="brinquedo magnetico" type="button" id="dedo">
+        <svg class="caneca" viewBox="0 0 220 200" aria-hidden="true">
+          <path class="alca" d="M150 70h20a30 30 0 0 1 0 60h-20"/>
+          <path class="corpo" d="M40 40h110v100a30 30 0 0 1-30 30H70a30 30 0 0 1-30-30z"/>
+          <path class="cru" d="M40 125q14 14 28 0t28 0t27 0t27 0v15a30 30 0 0 1-30 30H70a30 30 0 0 1-30-30z"/>
+        </svg>
+        <span>Clique para trocar o esmalte.</span>
+      </button>
+    </article>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="convite">
+      <h2>Tem um projeto ou uma parceria em mente?</h2>
+      <a class="redondo magnetico" href="mailto:sevlazn@gmail.com">Fale comigo</a>
+    </div>
+    <ul>
+      <li><a class="botao" href="mailto:sevlazn@gmail.com">sevlazn@gmail.com</a></li>
+      <li><a class="botao" href="https://wa.me/5521967408760" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a class="botao" href="https://www.linkedin.com/in/guilhermeduno" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <footer>
+      <span>© 2026 Guilherme Alves</span>
+      <span>Este site é HTML, CSS e JavaScript puros, sem framework.</span>
+    </footer>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

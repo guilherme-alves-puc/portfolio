@@ -1,0 +1,384 @@
+/* Registrada para o corte do hero poder ser animado e transicionado. */
+@property --x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 58%;
+}
+
+:root {
+  --pedra: #E9E8E3;
+  --mata: #10332A;
+  --nevoa: #DCE3DD;
+  --latao: #C9A063;
+  --fundo: var(--pedra);
+  --texto: var(--mata);
+  --margem: clamp(1.25rem, 5vw, 5rem);
+  --serifa: "Bodoni Moda", Didot, Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --saida: cubic-bezier(.76, 0, .24, 1);
+  --mola: cubic-bezier(.2, 1.4, .4, 1);
+}
+
+/* Tokens por superfície, no esquema fundo/texto do shadcn: a seção escura troca o par
+   e texto suave, fios, anel de foco e botões acompanham sem regra própria. */
+.back, .contato { --fundo: var(--mata); --texto: var(--nevoa); }
+:root, .back, .contato {
+  --suave: color-mix(in srgb, var(--texto) 75%, var(--fundo)); /* 75% mantém contraste AA nas duas superfícies */
+  --fio: color-mix(in srgb, var(--texto) 25%, transparent);
+  --anel: color-mix(in srgb, var(--texto) 60%, transparent);
+}
+body, .back, .contato { background: var(--fundo); color: var(--texto); }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, dl, dd, ul, pre { margin: 0; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a, button, label, input { touch-action: manipulation; -webkit-tap-highlight-color: rgb(201 160 99 / .3); }
+:focus-visible { outline: 3px solid var(--anel); outline-offset: 2px; }
+::selection { background: var(--latao); color: var(--mata); }
+
+.pular {
+  position: absolute;
+  top: -4rem;
+  left: var(--margem);
+  z-index: 2;
+  padding: .6em 1em;
+  background: var(--mata);
+  color: var(--pedra);
+}
+.pular:focus { top: .5rem; }
+
+.botao {
+  display: inline-block;
+  padding: .85em 1.6em;
+  border: 1px solid var(--texto);
+  border-radius: 999px;
+  background: linear-gradient(var(--texto) 0 0) no-repeat bottom / 100% 0;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-size .45s var(--saida), color .45s var(--saida);
+}
+a.botao:hover { background-size: 100% 100%; color: var(--fundo); }
+a.botao:active { translate: 0 1px; }
+.redondo:active, .brinquedo:active { scale: .97; }
+.redondo, .brinquedo, .costura { -webkit-user-select: none; user-select: none; } /* clique repetido não seleciona o texto */
+
+.magnetico { transition: translate .5s var(--mola); }
+
+/* Topo */
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 1rem var(--margem);
+}
+.topo nav { display: flex; gap: 1.5rem; }
+.topo nav a { display: inline-block; padding: .5rem .25rem; text-decoration: none; }
+.topo nav a:hover { text-decoration: underline; }
+.marca { font: 500 1.375rem/1 var(--serifa); text-decoration: none; }
+
+/* Hero: duas camadas idênticas, front por baixo e back por cima, recortado em --x.
+   Abre todo em "back" e a cortina corre até a posição inicial. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  transition: --x .15s ease-out;
+  animation: abrir 1.6s var(--saida) .3s backwards;
+}
+@keyframes abrir { from { --x: -4%; } }
+
+.camada {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  min-height: calc(100svh - 4.75rem);
+  padding: clamp(3rem, 7vw, 6rem) var(--margem) 7rem;
+}
+.back {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(calc(var(--x) + 2%) 0, 100% 0, 100% 100%, calc(var(--x) - 2%) 100%);
+}
+
+.titulo {
+  font: 400 clamp(2.75rem, 6.4vw, 6.5rem)/1 var(--serifa);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.chamada { margin-top: 2.25rem; font-size: 1.25rem; }
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  font-weight: 500;
+}
+
+.front .fatos { display: grid; grid-template-columns: auto 1fr; }
+.front .fatos > * { padding: .7rem 0; border-top: 1px solid var(--fio); }
+.front .fatos dt { padding-right: 1.5rem; color: var(--suave); }
+.front dd { font-weight: 500; }
+
+/* Back: o mesmo conteúdo em contorno, com a marcação à mostra */
+
+.back .titulo {
+  color: var(--mata);
+  -webkit-text-stroke: 2px var(--nevoa);
+  paint-order: stroke fill; /* o preenchimento cobre as sobreposições internas da fonte variável */
+}
+.back .botao { border-style: dashed; }
+.back [data-tag] { position: relative; }
+.back :is(.titulo, .chamada) {
+  outline: 1px dashed rgb(220 227 221 / .45);
+  outline-offset: .5rem;
+}
+.back [data-tag]::before {
+  content: "<" attr(data-tag) ">";
+  position: absolute;
+  left: -.5rem;
+  bottom: calc(100% + .7rem);
+  font: 400 .75rem/1 var(--mono);
+  letter-spacing: 0;
+  -webkit-text-stroke: 0;
+  color: var(--latao);
+  white-space: nowrap;
+}
+.back .botao[data-tag]::before { left: 0; }
+.back .fatos { font: 400 .9375rem/1.75 var(--mono); white-space: pre-wrap; }
+.back .fatos b { font-weight: 400; color: var(--latao); }
+.rota { color: var(--suave); }
+
+.costura {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  translate: -50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  background: var(--latao);
+  font: 400 .8125rem/1 var(--mono);
+}
+.costura input {
+  width: min(40vw, 14rem);
+  margin: 0;
+  accent-color: var(--mata);
+}
+
+/* Projetos */
+
+.projetos { padding: clamp(4rem, 9vw, 8rem) var(--margem); }
+.projetos > h2 { margin-bottom: 1.5rem; font-size: 1rem; font-weight: 400; color: var(--suave); }
+
+.projeto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 15rem;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  border-top: 1px solid var(--fio);
+}
+.projeto h3 {
+  font: 400 clamp(2.75rem, 5.4vw, 5.5rem)/1 var(--serifa);
+  letter-spacing: -.02em;
+  transition: translate .6s var(--saida);
+}
+/* shortcut: capturas em PNG de 1440px (~350 KB cada), converter para WebP menor se o peso da página importar */
+.tela { display: block; margin-top: 2rem; overflow: hidden; border: 1px solid var(--fio); }
+.tela img { display: block; width: 100%; height: auto; transition: scale .8s var(--saida); }
+@media (hover: hover) { .tela:hover img { scale: 1.04; } }
+.oque { font-size: 1.25rem; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.projeto dl {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: .9rem 1rem;
+  margin-top: 1.75rem;
+}
+.projeto dt { color: var(--suave); }
+.projeto .botao { margin-top: 2rem; }
+
+/* Brinquedos: um por projeto, todos botões de verdade. O arco colorido sobe quando a linha ganha foco. */
+
+.brinquedo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  justify-self: end;
+  gap: 1.1rem;
+  width: 15rem;
+  height: 19rem;
+  padding: 1.25rem 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 .875rem/1.35 var(--sans);
+  cursor: pointer;
+}
+.brinquedo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7.5rem 7.5rem 0 0;
+  background: var(--cor);
+  transform-origin: bottom;
+  transition: scale .6s var(--saida);
+}
+@media (hover: hover) {
+  .projeto:hover h3 { translate: 1rem 0; }
+  .projeto:not(:hover, :focus-within) .brinquedo::before { scale: 1 0; }
+}
+
+.predio {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .4rem;
+  width: 8.5rem;
+  padding: .8rem .8rem 1.6rem;
+  border-radius: 2px 2px 0 0;
+  background: var(--mata);
+}
+.predio i {
+  aspect-ratio: 3 / 4;
+  background: rgb(220 227 221 / .18);
+  transition: background .25s;
+}
+.predio .acesa { background: #F0C96B; }
+
+.pilha {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: 8.5rem;
+  height: 9rem;
+  border-bottom: 1.5px solid var(--mata);
+}
+.pilha i {
+  width: 100%;
+  height: 1.15rem;
+  margin-bottom: -1.5px;
+  border: 1.5px solid var(--mata);
+  border-radius: .35rem;
+  background: #F6F5F1;
+  animation: cair .4s var(--mola);
+}
+.pilha i:nth-child(even) { width: 90%; background: var(--nevoa); }
+@keyframes cair { from { translate: 0 -2.5rem; opacity: 0; } }
+
+.caneca { width: 9.5rem; }
+.caneca path {
+  fill: none;
+  stroke: var(--mata);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.caneca .alca { stroke-width: 9; }
+.caneca .corpo { fill: var(--esmalte, #2E4A7D); transition: fill .35s; }
+.caneca .cru { fill: #EFE3D3; }
+
+/* Contato: entra por baixo de uma curva que se achata com a rolagem */
+
+.contato {
+  overflow: clip;
+  padding: 0 var(--margem) 2rem;
+}
+.contato::before {
+  content: "";
+  display: block;
+  height: clamp(3rem, 9vw, 8rem);
+  margin-inline: calc(-1 * var(--margem) - 6vw);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: var(--pedra);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .contato::before {
+    animation: achatar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 60%;
+  }
+}
+@keyframes achatar { to { scale: 1 0; } }
+
+.convite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2.5rem;
+  padding: clamp(4rem, 9vw, 8rem) 0 3.5rem;
+  border-bottom: 1px solid var(--fio);
+}
+.convite h2 {
+  max-width: 14ch;
+  font: 400 clamp(2.5rem, 6vw, 6rem)/1 var(--serifa);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.redondo {
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--latao);
+  color: var(--mata);
+  font-weight: 600;
+  text-decoration: none;
+  transition: translate .5s var(--mola), background .3s;
+}
+.redondo:hover { background: var(--nevoa); }
+.contato ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.contato footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  font-size: .875rem;
+  color: var(--suave);
+}
+
+@media (max-width: 900px) {
+  .camada, .projeto { grid-template-columns: minmax(0, 1fr); }
+  .camada { align-content: start; }
+  .brinquedo { justify-self: start; }
+}
+@media (max-width: 480px) {
+  .projeto dl { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .projeto dd { margin-bottom: .9rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
