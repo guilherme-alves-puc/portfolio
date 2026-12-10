@@ -1,3 +1,44 @@
+/* Fontes servidas pelo próprio site (subconjunto latino, cobre o português): sem bloqueio de terceiros. */
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(fonts/bodoni-moda.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/hanken-grotesk.woff2) format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/dm-mono.woff2) format("woff2");
+}
+
+/* Fallbacks com as medidas das fontes do site: a troca por swap não desloca o layout. */
+@font-face {
+  font-family: "Bodoni Fallback";
+  src: local("Georgia");
+  size-adjust: 102.2%;
+  ascent-override: 110.6%;
+  descent-override: 39.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hanken Fallback";
+  src: local("Arial");
+  size-adjust: 101.7%;
+  ascent-override: 98.4%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
 /* Registrada para o corte do hero poder ser animado e transicionado. */
 @property --x {
   syntax: "<percentage>";
@@ -13,22 +54,30 @@
   --fundo: var(--pedra);
   --texto: var(--mata);
   --margem: clamp(1.25rem, 5vw, 5rem);
-  --serifa: "Bodoni Moda", Didot, Georgia, serif;
-  --sans: "Hanken Grotesk", system-ui, sans-serif;
+  --serifa: "Bodoni Moda", "Bodoni Fallback", Georgia, serif;
+  --sans: "Hanken Grotesk", "Hanken Fallback", Arial, sans-serif;
   --mono: "DM Mono", ui-monospace, monospace;
   --saida: cubic-bezier(.76, 0, .24, 1);
   --mola: cubic-bezier(.2, 1.4, .4, 1);
+  /* Ritmo: espaço entre seções, entre blocos e entre colunas; três tamanhos de display. */
+  --secao: clamp(4rem, 9vw, 8rem);
+  --bloco: clamp(2.5rem, 5vw, 4.5rem);
+  --coluna: clamp(1.5rem, 5vw, 5rem);
+  --d1: clamp(2.75rem, 6.4vw, 6.5rem);
+  --d2: clamp(2.75rem, 6vw, 6rem);
+  --d3: clamp(2rem, 4.2vw, 4rem);
+  color-scheme: light;
 }
 
 /* Tokens por superfície, no esquema fundo/texto do shadcn: a seção escura troca o par
    e texto suave, fios, anel de foco e botões acompanham sem regra própria. */
-.back, .contato { --fundo: var(--mata); --texto: var(--nevoa); }
-:root, .back, .contato {
+.back, .contato, .rodape { --fundo: var(--mata); --texto: var(--nevoa); }
+:root, .back, .contato, .rodape {
   --suave: color-mix(in srgb, var(--texto) 75%, var(--fundo)); /* 75% mantém contraste AA nas duas superfícies */
   --fio: color-mix(in srgb, var(--texto) 25%, transparent);
   --anel: color-mix(in srgb, var(--texto) 60%, transparent);
 }
-body, .back, .contato { background: var(--fundo); color: var(--texto); }
+body, .back, .contato, .rodape { background: var(--fundo); color: var(--texto); }
 
 * { box-sizing: border-box; }
 
@@ -81,12 +130,12 @@ a.botao:active { translate: 0 1px; }
   justify-content: space-between;
   align-items: center;
   gap: 0 1.5rem;
-  padding: 1rem var(--margem);
+  padding: .25rem var(--margem);
 }
-.topo nav { display: flex; gap: 1.5rem; }
-.topo nav a { display: inline-block; padding: .5rem .25rem; text-decoration: none; }
+.topo nav { display: flex; gap: 1.25rem; margin-inline: -.25rem; }
+.topo nav a { display: inline-block; padding: .75rem .25rem; line-height: 1.25; text-decoration: none; }
 .topo nav a:hover { text-decoration: underline; }
-.marca { font: 500 1.375rem/1 var(--serifa); text-decoration: none; }
+.marca { display: inline-block; padding-block: .75rem; font: 500 1.375rem/1.1 var(--serifa); text-decoration: none; }
 
 /* Hero: duas camadas idênticas, front por baixo e back por cima, recortado em --x.
    Abre todo em "back" e a cortina corre até a posição inicial. */
@@ -95,17 +144,17 @@ a.botao:active { translate: 0 1px; }
   position: relative;
   overflow: hidden;
   transition: --x .15s ease-out;
-  animation: abrir 1.6s var(--saida) .3s backwards;
+  animation: abrir 1.2s var(--saida) .1s backwards;
 }
 @keyframes abrir { from { --x: -4%; } }
 
 .camada {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: var(--bloco) var(--coluna);
   align-items: center;
-  min-height: calc(100svh - 4.75rem);
-  padding: clamp(3rem, 7vw, 6rem) var(--margem) 7rem;
+  min-height: calc(100svh - 4.25rem);
+  padding: clamp(2.5rem, 7vw, 6rem) var(--margem) clamp(6rem, 9vw, 7.5rem);
 }
 .back {
   position: absolute;
@@ -115,22 +164,25 @@ a.botao:active { translate: 0 1px; }
 }
 
 .titulo {
-  font: 400 clamp(2.75rem, 6.4vw, 6.5rem)/1 var(--serifa);
+  font: 400 var(--d1)/1 var(--serifa);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.chamada { margin-top: 2.25rem; font-size: 1.25rem; }
+/* As três frases de abertura (hero, sobre, projeto) dividem tamanho e entrelinha. */
+.chamada, .destaque, .oque { font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; }
+.chamada { margin-top: 2rem; max-width: 34rem; }
 .acoes {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
   margin-top: 2.5rem;
   font-weight: 500;
 }
+.acoes a:not(.botao) { padding-block: .75rem; }
 
 .front .fatos { display: grid; grid-template-columns: auto 1fr; }
-.front .fatos > * { padding: .7rem 0; border-top: 1px solid var(--fio); }
+.front .fatos > * { padding: .75rem 0; border-top: 1px solid var(--fio); }
 .front .fatos dt { padding-right: 1.5rem; color: var(--suave); }
 .front dd { font-weight: 500; }
 
@@ -151,8 +203,8 @@ a.botao:active { translate: 0 1px; }
   content: "<" attr(data-tag) ">";
   position: absolute;
   left: -.5rem;
-  bottom: calc(100% + .7rem);
-  font: 400 .75rem/1 var(--mono);
+  bottom: calc(100% + .75rem);
+  font: 400 .8125rem/1 var(--mono);
   letter-spacing: 0;
   -webkit-text-stroke: 0;
   color: var(--latao);
@@ -172,29 +224,33 @@ a.botao:active { translate: 0 1px; }
   display: flex;
   align-items: center;
   gap: .75rem;
-  padding: .5rem 1rem;
+  min-height: 2.75rem;
+  padding: .25rem 1.25rem;
   border-radius: 999px;
   background: var(--latao);
   font: 400 .8125rem/1 var(--mono);
 }
 .costura input {
   width: min(40vw, 14rem);
+  height: 2.25rem; /* alvo de toque maior que a trilha nativa */
   margin: 0;
   accent-color: var(--mata);
+  cursor: ew-resize;
 }
+.costura :focus-visible { outline-color: var(--mata); }
 
 /* Sobre: abertura em duas colunas, percurso em linhas e a frase de fecho.
    Tudo legível sem interação; o fio de cada etapa só se desenha com a rolagem onde houver suporte. */
 
-.sobre { padding: clamp(4rem, 9vw, 8rem) var(--margem) 0; }
+.sobre { padding: var(--secao) var(--margem) 0; }
 .sobre-abre, .sobre-tec {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
+  gap: var(--bloco) var(--coluna);
   align-items: start;
 }
 .sobre-abre h2 {
-  font: 400 clamp(2.75rem, 6vw, 6rem)/1 var(--serifa);
+  font: 400 var(--d2)/1 var(--serifa);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
@@ -203,7 +259,7 @@ a.botao:active { translate: 0 1px; }
   display: block;
   width: min(70vw, 22rem);
   aspect-ratio: 1;
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: var(--bloco);
   overflow: hidden;
   isolation: isolate;
   border-radius: 50%;
@@ -217,11 +273,12 @@ a.botao:active { translate: 0 1px; }
   mix-blend-mode: multiply;
 }
 .texto { max-width: 38rem; }
-.texto > p + p { margin-top: 1.1rem; }
-.destaque { font-size: 1.25rem; font-weight: 500; line-height: 1.45; }
+.texto > p + p { margin-top: 1rem; }
+.destaque, .oque { font-weight: 500; }
+.sobre-abre .texto { padding-top: .5rem; }
 
 .percurso {
-  margin: clamp(3.5rem, 8vw, 6.5rem) 0;
+  margin: var(--secao) 0;
   padding: 0;
   list-style: none;
   counter-reset: etapa;
@@ -230,8 +287,8 @@ a.botao:active { translate: 0 1px; }
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: .5rem clamp(1.5rem, 5vw, 5rem);
-  padding: 1.75rem 0;
+  gap: .5rem var(--coluna);
+  padding: 1.5rem 0;
   border-top: 1px solid var(--fio);
   counter-increment: etapa;
 }
@@ -254,17 +311,17 @@ a.botao:active { translate: 0 1px; }
   }
 }
 @keyframes tracar { to { scale: 1 1; } }
-.onde { font: 400 .875rem/1.5 var(--mono); color: var(--suave); padding-top: .35rem; }
+.onde { padding-top: .5rem; font: 400 .8125rem/1.5 var(--mono); color: var(--suave); }
 .onde::before { content: counter(etapa, decimal-leading-zero) "  "; white-space: pre; color: var(--latao); }
-.percurso h3 { font: 400 clamp(1.6rem, 2.6vw, 2.25rem)/1.1 var(--serifa); letter-spacing: -.01em; }
-.percurso li p:not(.onde) { max-width: 38rem; margin-top: .6rem; }
+.percurso h3 { font: 400 clamp(1.625rem, 2.6vw, 2.25rem)/1.1 var(--serifa); letter-spacing: -.02em; }
+.percurso li p:not(.onde) { max-width: 38rem; margin-top: .5rem; }
 
 .sobre-tec h3 {
-  font: 400 clamp(2rem, 3.6vw, 3.5rem)/1.05 var(--serifa);
+  font: 400 var(--d3)/1.05 var(--serifa);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.ferramentas { margin-top: 2.25rem; }
+.ferramentas { margin-top: 2.5rem; }
 .ferramentas > p { color: var(--suave); }
 .ferramentas ul {
   display: flex;
@@ -275,20 +332,20 @@ a.botao:active { translate: 0 1px; }
   list-style: none;
 }
 .ferramentas li {
-  padding: .35em .9em;
+  padding: .375rem .875rem;
   border: 1px solid var(--fio);
   border-radius: 999px;
   font: 400 .8125rem/1.5 var(--mono);
 }
 
 .frase {
-  margin: clamp(4rem, 9vw, 8rem) 0 0;
-  padding: clamp(3rem, 7vw, 6rem) 0 0;
+  margin: var(--secao) 0 0;
+  padding: var(--bloco) 0 0;
   border-top: 1px solid var(--fio);
 }
 .frase p {
   max-width: 22ch;
-  font: 400 clamp(2rem, 4.6vw, 4.5rem)/1.08 var(--serifa);
+  font: 400 var(--d3)/1.08 var(--serifa);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
@@ -297,35 +354,39 @@ a.botao:active { translate: 0 1px; }
 
 /* Projetos */
 
-.projetos { padding: clamp(4rem, 9vw, 8rem) var(--margem); }
+.projetos { padding: var(--secao) var(--margem); }
 .rotulo { margin-bottom: 1.5rem; font-size: 1rem; font-weight: 400; color: var(--suave); }
 
+/* Duas colunas: imagem e brinquedo à esquerda, texto à direita com largura de leitura confortável. */
 .projeto {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 15rem;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas: "vitrine info" "brinquedo info";
+  grid-template-rows: auto 1fr;
+  gap: var(--bloco) var(--coluna);
   align-items: start;
-  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  padding: var(--bloco) 0;
   border-top: 1px solid var(--fio);
 }
 .projeto h3 {
-  font: 400 clamp(2.75rem, 5.4vw, 5.5rem)/1 var(--serifa);
+  font: 400 var(--d2)/1 var(--serifa);
   letter-spacing: -.02em;
   transition: translate .6s var(--saida);
 }
-/* shortcut: capturas em PNG de 1440px (~350 KB cada), converter para WebP menor se o peso da página importar */
-.tela { display: block; margin-top: 2rem; overflow: hidden; border: 1px solid var(--fio); }
+.projeto > :first-child { grid-area: vitrine; }
+.projeto > :nth-child(2) { grid-area: info; max-width: 40rem; }
+.projeto > .brinquedo { grid-area: brinquedo; }
+.tela { display: block; margin-top: 2.5rem; overflow: hidden; border: 1px solid var(--fio); }
 .tela img { display: block; width: 100%; height: auto; transition: scale .8s var(--saida); }
 @media (hover: hover) { .tela:hover img { scale: 1.04; } }
-.oque { font-size: 1.25rem; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .projeto dl {
   display: grid;
   grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: .9rem 1rem;
-  margin-top: 1.75rem;
+  gap: 1rem;
+  margin-top: 2rem;
 }
 .projeto dt { color: var(--suave); }
-.projeto .botao { margin-top: 2rem; }
+.projeto .botao { margin-top: 2.5rem; }
 
 /* Brinquedos: um por projeto, todos botões de verdade. O arco colorido sobe quando a linha ganha foco. */
 
@@ -335,15 +396,15 @@ a.botao:active { translate: 0 1px; }
   display: grid;
   justify-items: center;
   align-content: end;
-  justify-self: end;
+  justify-self: start;
   gap: 1.1rem;
   width: 15rem;
   height: 19rem;
-  padding: 1.25rem 1rem;
+  padding: 1.5rem 1rem;
   border: 0;
   background: none;
   color: inherit;
-  font: 500 .875rem/1.35 var(--sans);
+  font: 500 .9375rem/1.35 var(--sans);
   cursor: pointer;
 }
 .brinquedo::before {
@@ -412,7 +473,7 @@ a.botao:active { translate: 0 1px; }
 
 .contato {
   overflow: clip;
-  padding: 0 var(--margem) 2rem;
+  padding: 0 var(--margem);
 }
 .contato::before {
   content: "";
@@ -438,12 +499,12 @@ a.botao:active { translate: 0 1px; }
   justify-content: space-between;
   align-items: end;
   gap: 2.5rem;
-  padding: clamp(4rem, 9vw, 8rem) 0 3.5rem;
+  padding: var(--secao) 0 var(--bloco);
   border-bottom: 1px solid var(--fio);
 }
 .convite h2 {
   max-width: 14ch;
-  font: 400 clamp(2.5rem, 6vw, 6rem)/1 var(--serifa);
+  font: 400 var(--d2)/1 var(--serifa);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
@@ -468,25 +529,25 @@ a.botao:active { translate: 0 1px; }
   padding: 0;
   list-style: none;
 }
-.contato footer {
+.rodape {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .5rem 2rem;
-  margin-top: clamp(4rem, 8vw, 7rem);
+  padding: var(--secao) var(--margem) 2rem;
   font-size: .875rem;
   color: var(--suave);
 }
 
 @media (max-width: 900px) {
   .camada, .projeto, .sobre-abre, .sobre-tec, .percurso li { grid-template-columns: minmax(0, 1fr); }
+  .projeto { grid-template-areas: "vitrine" "info" "brinquedo"; grid-template-rows: auto; }
   .camada { align-content: start; }
-  .brinquedo { justify-self: start; }
 }
 @media (max-width: 480px) {
   .topo nav { gap: .75rem; }
-  .projeto dl { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
-  .projeto dd { margin-bottom: .9rem; }
+  .projeto dl { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .projeto dd { margin-bottom: 1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -497,5 +558,5 @@ a.botao:active { translate: 0 1px; }
 }
 
 /* 404 */
-.perdido { padding: clamp(4rem, 12vw, 10rem) var(--margem); }
-.perdido h1 { font: 400 clamp(2.75rem, 7vw, 6.5rem)/1 var(--serifa); letter-spacing: -.02em; text-wrap: balance; }
+.perdido { padding: var(--secao) var(--margem); }
+.perdido h1 { font: 400 var(--d1)/1 var(--serifa); letter-spacing: -.02em; text-wrap: balance; }

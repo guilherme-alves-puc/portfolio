@@ -1,33 +1,41 @@
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+const mouse = matchMedia('(hover: hover)');
 
 // Hero: o corte entre front e back segue o mouse; o slider cobre toque e teclado.
 const hero = document.querySelector('.hero');
 const costura = hero.querySelector('.costura input');
 const mover = x => {
+  x = Math.round(x);
   hero.style.setProperty('--x', x + '%');
   costura.value = x;
+  costura.setAttribute('aria-valuetext', `${Math.max(0, Math.min(100, x))}% da tela em front-end`);
 };
 mover(matchMedia('(max-width: 900px)').matches ? 97 : 58);
 costura.addEventListener('input', () => mover(+costura.value));
-if (!calmo) {
-  hero.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || e.target.closest('.costura')) return;
-    const r = hero.getBoundingClientRect();
-    // o corte é inclinado (±2%), então compensa pela altura para ele passar sob o cursor
-    mover((e.clientX - r.left) / r.width * 100 - 2 + 4 * (e.clientY - r.top) / r.height);
-  });
-}
+
+// O retângulo é lido uma vez ao entrar, não a cada movimento.
+let caixa;
+hero.addEventListener('pointerenter', () => caixa = hero.getBoundingClientRect());
+hero.addEventListener('pointermove', e => {
+  if (calmo.matches || e.pointerType !== 'mouse' || e.target.closest('.costura')) return;
+  caixa ??= hero.getBoundingClientRect();
+  // o corte é inclinado (±2%), então compensa pela altura para ele passar sob o cursor
+  mover((e.clientX - caixa.left) / caixa.width * 100 - 2 + 4 * (e.clientY - caixa.top) / caixa.height);
+});
+addEventListener('scroll', () => caixa = null, { passive: true });
+addEventListener('resize', () => caixa = null);
 
 // Elementos magnéticos: puxados um pouco na direção do cursor, voltam ao sair.
-if (!calmo && matchMedia('(hover: hover)').matches) {
-  document.querySelectorAll('.magnetico').forEach(el => {
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      el.style.translate = `${(e.clientX - r.left - r.width / 2) * .25}px ${(e.clientY - r.top - r.height / 2) * .25}px`;
-    });
-    el.addEventListener('pointerleave', () => el.style.translate = '');
+// A posição de repouso é medida ao entrar, antes do deslocamento, para não realimentar o cálculo.
+document.querySelectorAll('.magnetico').forEach(el => {
+  let r;
+  el.addEventListener('pointerenter', () => r = el.getBoundingClientRect());
+  el.addEventListener('pointermove', e => {
+    if (calmo.matches || !mouse.matches || !r) return;
+    el.style.translate = `${(e.clientX - r.left - r.width / 2) * .25}px ${(e.clientY - r.top - r.height / 2) * .25}px`;
   });
-}
+  el.addEventListener('pointerleave', () => el.style.translate = '');
+});
 
 // Brinquedos: reagem ao clique no botão e ao mouse entrar na linha do projeto.
 const brincar = (id, acao) => {
