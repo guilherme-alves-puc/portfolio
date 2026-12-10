@@ -243,39 +243,70 @@ a.botao:active { translate: 0 1px; }
    Tudo legível sem interação; o fio de cada etapa só se desenha com a rolagem onde houver suporte. */
 
 .sobre { padding: var(--secao) var(--margem) 0; }
-.sobre-abre, .sobre-tec {
+.sobre-tec {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: var(--bloco) var(--coluna);
   align-items: start;
 }
+
+/* Abertura: o retrato é um selo redondo à direita; título e texto contornam a curva dele. */
+.sobre-abre { display: flow-root; }
 .sobre-abre h2 {
   font: 400 var(--d2)/1 var(--serifa);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-/* Retrato em círculo: o fundo branco da foto vira névoa com multiply dentro do círculo. */
+.sobre-abre .texto { max-width: 40rem; margin-top: var(--bloco); }
 .retrato {
-  display: block;
-  width: min(70vw, 22rem);
+  --lado: clamp(17rem, 31vw, 28rem);
+  position: relative;
+  float: right;
+  width: var(--lado);
   aspect-ratio: 1;
-  margin-top: var(--bloco);
-  overflow: hidden;
-  isolation: isolate;
+  margin: 0 0 1rem var(--coluna);
+  shape-outside: circle(50%);
+  shape-margin: 1.5rem;
+}
+/* O fundo branco da foto vira névoa com multiply, dentro do círculo. */
+.retrato img {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--nevoa);
+  mix-blend-mode: multiply;
+}
+.retrato::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
   border-radius: 50%;
   background: var(--nevoa);
 }
-.retrato img {
-  display: block;
+.orbita {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  mix-blend-mode: multiply;
+  overflow: visible;
+  font: 500 23px var(--sans);
+  fill: var(--texto);
 }
+.orbita tspan { fill: var(--latao); }
+@supports (animation-timeline: view()) {
+  .orbita {
+    animation: girar linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+}
+@keyframes girar { from { rotate: -40deg; } to { rotate: 80deg; } }
 .texto { max-width: 38rem; }
 .texto > p + p { margin-top: 1rem; }
 .destaque, .oque { font-weight: 500; }
-.sobre-abre .texto { padding-top: .5rem; }
 
 .percurso {
   margin: var(--secao) 0;
@@ -338,18 +369,16 @@ a.botao:active { translate: 0 1px; }
   font: 400 .8125rem/1.5 var(--mono);
 }
 
-.frase {
-  margin: var(--secao) 0 0;
-  padding: var(--bloco) 0 0;
-  border-top: 1px solid var(--fio);
-}
+/* Fecho do Sobre: sem divisória, só respiro; a aspa de abertura fica pendurada na margem. */
+.frase { margin: calc(var(--secao) * .8) 0 0; }
 .frase p {
-  max-width: 22ch;
-  font: 400 var(--d3)/1.08 var(--serifa);
+  position: relative;
+  max-width: 26ch;
+  font: 400 clamp(2.25rem, 5.2vw, 5.25rem)/1.06 var(--serifa);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
-.frase p::before { content: "“"; color: var(--latao); }
+.frase p::before { content: "“"; position: absolute; right: 100%; color: var(--latao); }
 .frase p::after { content: "”"; color: var(--latao); }
 
 /* Projetos */
@@ -540,7 +569,10 @@ a.botao:active { translate: 0 1px; }
 }
 
 @media (max-width: 900px) {
-  .camada, .projeto, .sobre-abre, .sobre-tec, .percurso li { grid-template-columns: minmax(0, 1fr); }
+  .camada, .projeto, .sobre-tec, .percurso li { grid-template-columns: minmax(0, 1fr); }
+  .sobre-abre { display: flex; flex-direction: column; }
+  .sobre-abre h2 { order: -1; }
+  .retrato { --lado: min(72vw, 22rem); float: none; margin: var(--bloco) 0 0; }
   .projeto { grid-template-areas: "vitrine" "info" "brinquedo"; grid-template-rows: auto; }
   .camada { align-content: start; }
 }
