@@ -592,3 +592,10 @@ a.botao:active { translate: 0 1px; }
 /* 404 */
 .perdido { padding: var(--secao) var(--margem); }
 .perdido h1 { font: 400 var(--d1)/1 var(--serifa); letter-spacing: -.02em; text-wrap: balance; }
+
+/* Bodoni Moda tem eixo de tamanho óptico: no automático, títulos grandes ganham hastes finas demais.
+   Fixar o corte de texto (opsz 11) mantém a didone legível em qualquer tamanho.
+   Fica no fim porque o atalho font, usado em cada regra acima, zera esta propriedade. */
+:is(.marca, .titulo, .sobre-abre h2, .percurso h3, .sobre-tec h3, .frase p, .projeto h3, .convite h2, .perdido h1) {
+  font-variation-settings: "opsz" 11;
+}
